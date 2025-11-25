@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>ผลงาน นายเอกวิชญ์ พิลาวรรณ</title>
+
+    <!-- TailwindCSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Material Icon CDN -->
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-slate-100">
+    <!-- Navbar -->
+    <header
+      class="bg-white shadow flex justify-between items-center py-3 px-6"
+    >
+      <div
+        class="text-lg font-bold text-slate-700 flex items-center gap-1.5"
+      >
+        <span class="material-symbols-outlined"> topic </span>
+        <span>SC310006</span>
+      </div>
+
+      <div class="text-blue-600 hover:text-blue-500 flex">
+        <span class="material-symbols-outlined"> graph_8 </span>
+        <a
+          href="https://github.com/firstone6408/KKU-MobileWebAppDev"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-semibold hover:underline"
+        >
+          <span>Github</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <main class="py-6 px-6 space-y-6 max-w-6xl mx-auto">
+      <div class="space-y-1">
+        <h1
+          class="font-bold text-2xl lg:text-3xl text-slate-800 flex items-center gap-1"
+        >
+          <span class="material-symbols-outlined" style="font-size: 36px">
+            assignment
+          </span>
+          รายวิชา Mobile Web Application Development
+        </h1>
+        <p class="text-slate-600">ภาคการศึกษา 2/2568</p>
+
+        <p class="text-slate-700">
+          <strong>ชื่อ-นามสกุลนักศึกษา:</strong>
+          <span>นายเอกวิชญ์ พิลาวรรณ</span>
+        </p>
+        <p class="text-slate-700">
+          <strong>รหัสนักศึกษา:</strong>
+          <span>663380619-8</span>
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-bold text-2xl text-blue-600 text-center mb-4">
+          สรุปผลงานการฝึกปฏิบัติรายสัปดาห์
+        </h2>
+
+        <!-- Card List -->
+        <div
+          id="card-container"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+        ></div>
+
+        <script>
+          // Component: Card Template
+          function createCard(data) {
+            return `
+          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition duration-300 shadow-lg/5">
+            <strong class="text-lg text-blue-600 block mb-2 flex items-center gap-2">
+              <span class="material-symbols-outlined">
+                checkbook
+              </span>
+              ${data.title}
+            </strong>
+            
+            <p class="text-slate-600 mb-3 leading-relaxed">
+              ${data.description}
+            </p>
+
+            <div class="space-x-2 mb-3">
+              ${data.links
+                .map(
+                  (l) => `
+                <a
+                  href="${l.href}"
+                  target=${l.href !== "#" ? "_blank" : "_parent"}
+                  class="inline-block py-2 px-3 rounded-lg bg-blue-500 text-white text-sm font-medium hover:bg-blue-600 transition"
+                >
+                <span class="flex items-center gap-1">
+                  <span class="material-symbols-outlined" style="font-size: 16px;">
+                    article_shortcut
+                  </span>
+                  <span>
+                    ${l.label}
+                  </span>
+                </span>
+              </a>
+              `
+                )
+                .join("")}
+            </div>
+
+            <p class="text-sm text-slate-500 flex items-center gap-1">
+              <span class="material-symbols-outlined" style="font-size: 17px;">
+                calendar_clock
+              </span>
+              วันที่ส่งผลงาน:${data.date}
+            </p>
+          </div>
+        `;
+          }
+
+          // Week Data
+          const weeks = [
+            {
+              title: "Week 1: การเตรียม Workspace",
+              description:
+                "ติดตั้งเครื่องมือที่จำเป็นสำหรับฝึกปฏิบัติ ทดลองสร้าง ionic-vue และ ionic-react",
+              date: "25 Nov 2025",
+              links: [
+                { label: "Lab01_Vue", href: "lab01_vue/index.html" },
+                { label: "Lab01_React", href: "lab01_react/index.html" },
+              ],
+            },
+            {
+              title: "Week 2: HTML5 & CSS3",
+              description:
+                "การสร้างโครงร่างและออกแบบหน้าเว็บด้วย HTML5 และ CSS3",
+              date: "-",
+              links: [{ label: "Lab02", href: "#" }],
+            },
+            {
+              title: "Week 3: JavaScript & TypeScript",
+              description: "การเขียน JavaScript และ TypeScript พื้นฐาน",
+              date: "-",
+              links: [{ label: "Lab03", href: "#" }],
+            },
+          ];
+
+          // Render Cards
+          document.getElementById("card-container").innerHTML = weeks
+            .map((w) => createCard(w))
+            .join("");
+        </script>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center mt-10 mb-5 text-slate-500">
+      © 2025 Mobile Web Application Development — College of Computing, KKU
+    </footer>
+  </body>
+</html>
